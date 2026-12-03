@@ -11,28 +11,49 @@
   <script defer src="app.js"></script>
 </head>
 <body>
-  <main>
-    <header>
-      <p class="eyebrow">TESTWAHL · ERFUNDENE VORTRÄGE</p>
-      <h1>Journal-Club-Wahl 2026</h1>
-      <p>Zieh drei verschiedene Vorträge auf die Rangplätze. Du kannst auch tippen, klicken oder die Dropdowns nutzen.</p>
+  <main id="start">
+    <div class="masthead">
+      <span class="brand"><span class="brand-mark" aria-hidden="true">JC</span> Journal Club</span>
+      <a class="jump" href="#rank-heading">Zur Stimmabgabe <span aria-hidden="true">↓</span></a>
+    </div>
+    <header class="hero">
+      <p class="eyebrow"><span class="signal" aria-hidden="true"></span> Testwahl <span aria-hidden="true">/</span> Erfundenes Programm</p>
+      <h1>Journal-Club-Wahl <em>2026</em></h1>
+      <p class="hero-copy">Wähle deine drei Favoriten. Zieh die Karten auf die Rangplätze oder nutze die Dropdowns. Per Klick oder Tipp belegst du den nächsten freien Platz.</p>
     </header>
     <div class="ballot">
-      <section aria-labelledby="clubs-heading">
-        <h2 id="clubs-heading">Vorträge <span id="club-count"></span></h2>
-        <ul class="clubs" id="clubs"></ul>
+      <section class="program" aria-labelledby="clubs-heading">
+        <div class="section-head">
+          <h2 id="clubs-heading">Vorträge</h2>
+          <span class="counter" id="club-count"></span>
+        </div>
+        <ul class="clubs" id="clubs" aria-labelledby="clubs-heading"></ul>
       </section>
-      <section aria-labelledby="rank-heading">
-        <h2 id="rank-heading">Deine Stimme</h2>
+      <section class="vote" aria-labelledby="rank-heading">
+        <div class="section-head">
+          <h2 id="rank-heading" tabindex="-1">Deine Stimme</h2>
+          <span class="counter" id="rank-count"></span>
+        </div>
         <form id="ballot-form" autocomplete="off">
-          <label class="slot">1. Platz · 3 Punkte <select id="first" required></select></label>
-          <label class="slot">2. Platz · 2 Punkte <select id="second" required></select></label>
-          <label class="slot">3. Platz · 1 Punkt <select id="third" required></select></label>
-          <label class="code-label" for="code">Test-Einmalcode</label>
-          <input id="code" type="password" required maxlength="64" autocapitalize="off" spellcheck="false" placeholder="Testcode eingeben">
-          <p id="mode" class="mode"></p>
-          <button type="submit" id="submit">Teststimme abgeben</button>
-          <p id="status" role="status" aria-atomic="true"></p>
+          <label class="slot">
+            <span class="slot-heading"><span>1. Platz</span><span class="points">3 Punkte</span></span>
+            <select id="first" required></select>
+          </label>
+          <label class="slot">
+            <span class="slot-heading"><span>2. Platz</span><span class="points">2 Punkte</span></span>
+            <select id="second" required></select>
+          </label>
+          <label class="slot">
+            <span class="slot-heading"><span>3. Platz</span><span class="points">1 Punkt</span></span>
+            <select id="third" required></select>
+          </label>
+          <div class="submission">
+            <label class="code-label" for="code">Test-Einmalcode</label>
+            <input id="code" type="password" required maxlength="64" autocapitalize="off" spellcheck="false" placeholder="Testcode eingeben" aria-describedby="mode">
+            <p id="mode" class="mode"></p>
+            <button type="submit" id="submit">Teststimme abgeben</button>
+            <p id="status" role="status" aria-atomic="true"></p>
+          </div>
         </form>
       </section>
     </div>

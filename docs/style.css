@@ -1,29 +1,90 @@
 * { box-sizing: border-box; }
-:root { font: 16px/1.45 system-ui, sans-serif; color: #142c39; background: #eef3f5; }
-body { margin: 0; }
-main { max-width: 1150px; margin: 24px auto; padding: clamp(14px, 3vw, 36px); background: white; border: 1px solid #d9e4e8; border-radius: 16px; }
-h1 { margin: 0; font-size: clamp(1.7rem, 4vw, 2.4rem); line-height: 1.15; }
-h2 { font-size: 1.25rem; margin: 0 0 10px; }
-.eyebrow { font-weight: 700; font-size: .82rem; letter-spacing: .06em; color: #425b68; }
-#club-count { font-weight: 400; color: #425b68; }
-.ballot { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 24px; align-items: start; }
-.clubs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; list-style: none; margin: 0; padding: 4px; max-height: 66vh; overflow-y: auto; }
+:root {
+  color-scheme: light;
+  --canvas: #f7f3eb;
+  --panel: #fffcf6;
+  --card: #fffdfa;
+  --raised: #e7eef5;
+  --line: #d7d2c8;
+  --control-line: #7d8996;
+  --ink: #243248;
+  --copy: #39495e;
+  --muted: #546478;
+  --accent: #345b7e;
+  --accent-strong: #244766;
+  --on-accent: #fffdfa;
+  --serif: Georgia, 'Times New Roman', serif;
+  --mono: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  font: 16px/1.5 system-ui, sans-serif;
+  background: var(--canvas);
+  color: var(--ink);
+}
+body {
+  margin: 0;
+  background-image: radial-gradient(ellipse at 70% 4%, #fffdf7 0, transparent 56%),
+    linear-gradient(#345b7e0c 1px, transparent 1px), linear-gradient(90deg, #345b7e0c 1px, transparent 1px);
+  background-size: auto, 28px 28px, 28px 28px;
+  background-repeat: no-repeat, repeat, repeat;
+  min-height: 100vh;
+}
+main { max-width: 1280px; margin-inline: auto; padding: 0 clamp(16px, 4vw, 56px) 36px; }
+.masthead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; min-height: 58px; border-bottom: 1px solid var(--line); font: 500 .78rem/1.4 var(--mono); }
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand-mark { display: grid; place-items: center; width: 30px; height: 30px; color: var(--accent); background: var(--card); border: 1px solid var(--control-line); border-radius: 6px; }
+.jump { color: var(--accent); text-underline-offset: .26em; }
+.hero { padding: clamp(24px, 5vw, 54px) 0 clamp(24px, 4vw, 40px); }
+.eyebrow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 11px; font: 500 .72rem/1.5 var(--mono); text-transform: uppercase; letter-spacing: .11em; color: var(--accent); }
+.signal { width: 6px; height: 6px; margin-inline: 3px; background: var(--accent); transform: rotate(45deg); }
+h1, h2 { margin: 0; font-family: var(--serif); font-weight: 400; }
+h1 { font-size: clamp(2.35rem, 6vw, 4.65rem); line-height: 1.02; letter-spacing: -.038em; }
+h1 em { color: var(--accent); white-space: nowrap; }
+.hero-copy { max-width: 66ch; margin: 14px 0 0; color: var(--copy); }
+.ballot { display: grid; grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr); align-items: start; gap: clamp(14px, 2.5vw, 28px); }
+.program, .vote { min-width: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
+.section-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 7px; padding: 12px clamp(12px, 2vw, 20px); border-bottom: 1px solid var(--line); }
+h2 { font-size: clamp(1.45rem, 2.3vw, 1.8rem); line-height: 1.2; }
+.counter { font: 500 .72rem/1.4 var(--mono); color: var(--accent); }
+.clubs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; list-style: none; margin: 0; padding: clamp(8px, 1.3vw, 15px); max-height: 62vh; overflow-y: auto; scrollbar-color: var(--control-line) var(--panel); }
+.clubs li { min-width: 0; }
 button, input, select { font: inherit; color: inherit; }
-.club { display: block; width: 100%; height: 100%; text-align: left; padding: 8px; border: 1px solid #bdd0d8; border-radius: 8px; background: #f7fafb; cursor: grab; overflow-wrap: anywhere; }
-.club:hover, .club[aria-pressed="true"] { background: #e0f2ec; border-color: #14645f; }
+.club { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 9px; align-content: start; width: 100%; height: 100%; min-height: 84px; padding: 10px; text-align: left; background: var(--card); border: 1px solid var(--line); border-radius: 6px; cursor: grab; overflow-wrap: anywhere; }
 .club:active { cursor: grabbing; }
-.club-meta { display: block; font-size: .78rem; color: #425b68; }
-.club-title { display: block; margin-top: 4px; font-weight: 650; }
-.slot { display: block; padding: 10px; margin-bottom: 10px; border: 2px dashed #a3b8c2; border-radius: 8px; background: #f7fafb; font-weight: 600; }
-.slot.over { border-color: #14645f; background: #e0f2ec; }
-select, input { width: 100%; min-width: 0; padding: 7px; border: 1px solid #a3b8c2; border-radius: 6px; background: #fff; }
-select { margin-top: 4px; font-weight: 400; text-overflow: ellipsis; }
-.code-label { display: block; font-weight: 600; margin-bottom: 4px; }
-.mode { font-size: .87rem; color: #425b68; }
-#submit { border: 1px solid #14645f; border-radius: 8px; padding: 9px 13px; background: #14645f; color: white; cursor: pointer; }
+.club:hover, .club[aria-pressed="true"] { background: var(--raised); border-color: var(--accent); }
+.club-index { align-self: start; margin-top: 2px; min-width: 1.8ch; color: var(--muted); font: 500 .67rem/1.4 var(--mono); font-variant-numeric: tabular-nums; }
+.club[aria-pressed="true"] .club-index { color: var(--accent-strong); }
+.club-meta { display: block; color: var(--muted); font: 400 .69rem/1.42 var(--mono); }
+.club-title { display: block; margin-top: 4px; font-size: .94rem; font-weight: 600; line-height: 1.3; }
+#ballot-form { padding: clamp(10px, 1.4vw, 16px); }
+.slot { display: block; padding: 9px 10px; margin-bottom: 8px; border: 1px dashed var(--control-line); border-radius: 6px; background: var(--card); }
+.slot.filled { border-style: solid; }
+.slot.over { border-style: solid; border-color: var(--accent-strong); background: var(--raised); }
+.slot-heading { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px; align-items: center; font-weight: 650; font-size: .9rem; }
+.points { font: 500 .7rem/1.4 var(--mono); color: var(--accent); }
+select, input { display: block; width: 100%; min-width: 0; min-height: 40px; padding: 7px 9px; border: 1px solid var(--control-line); border-radius: 4px; background: var(--canvas); }
+select { margin-top: 6px; font-size: .9rem; text-overflow: ellipsis; }
+input::placeholder { color: var(--muted); opacity: 1; }
+.submission { margin-top: 15px; padding-top: 12px; border-top: 1px solid var(--line); }
+.code-label { display: block; font-size: .89rem; font-weight: 650; margin-bottom: 5px; }
+.mode { margin: 8px 0 12px; font-size: .82rem; color: var(--muted); }
+#submit { width: 100%; min-height: 42px; border: 1px solid var(--accent); border-radius: 5px; padding: 8px 12px; background: var(--accent); color: var(--on-accent); font-weight: 700; cursor: pointer; }
+#submit:hover:not(:disabled) { background: var(--accent-strong); }
 #submit:disabled { opacity: .7; cursor: default; }
-:focus-visible { outline: 2px solid #14645f; outline-offset: 2px; }
-#status { font-weight: 650; overflow-wrap: anywhere; }
-footer { margin-top: 20px; padding-top: 12px; border-top: 1px solid #d9e4e8; }
-summary { cursor: pointer; font-weight: 600; }
-@media (max-width: 740px) { main { margin: 0; border-radius: 0; } .ballot { grid-template-columns: minmax(0, 1fr); gap: 18px; } .clubs { max-height: 40vh; } }
+:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 2px; }
+#status { margin: 9px 0 0; font-size: .9rem; font-weight: 650; overflow-wrap: anywhere; }
+#status:empty { margin: 0; }
+footer { margin-top: 20px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--copy); font-size: .9rem; }
+footer details { margin-bottom: 6px; }
+footer p { max-width: 74ch; margin: 6px 0 12px; }
+summary { cursor: pointer; color: var(--accent); font-weight: 600; }
+@media (max-width: 760px) {
+  .ballot { grid-template-columns: minmax(0, 1fr); }
+  .clubs { max-height: 45vh; }
+}
+@media (max-width: 440px) {
+  .club { grid-template-columns: minmax(0, 1fr); gap: 3px; padding: 8px; }
+  .club-title { font-size: .87rem; }
+  .club-index { margin-top: 0; }
+}
+@media (forced-colors: active) {
+  .club[aria-pressed="true"], .slot.over { outline: 2px solid Highlight; outline-offset: -2px; }
+}

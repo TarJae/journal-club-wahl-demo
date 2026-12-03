@@ -41,7 +41,8 @@ code.disabled = !ready;
 code.required = ready;
 if (!ready) submit.textContent = 'Testauswahl prüfen';
 
-document.querySelector('#club-count').textContent = `(${clubs.length})`;
+document.querySelector('#club-count').textContent = `${clubs.length} Einträge`;
+const rankCount = document.querySelector('#rank-count');
 for (const select of ranks) {
   select.add(new Option('Bitte auswählen', ''));
   for (const club of clubs) select.add(new Option(`${club.date} · ${club.speaker} · ${club.title}`, club.id));
@@ -50,11 +51,15 @@ for (const select of ranks) {
 const cards = new Map();
 function refresh() {
   const chosen = new Set(ranks.map(select => select.value).filter(Boolean));
+  rankCount.textContent = `${chosen.size} / ${ranks.length} gewählt`;
   for (const [id, card] of cards) {
-    card.setAttribute('aria-pressed', String(chosen.has(id)));
+    const rank = ranks.findIndex(select => select.value === id) + 1;
+    card.setAttribute('aria-pressed', String(rank > 0));
+    card.querySelector('.club-index').textContent = rank ? `#${rank}` : id.padStart(2, '0');
     card.draggable = !busy;
   }
-  for (const select of ranks) {
+  for (const [index, select] of ranks.entries()) {
+    slots[index].classList.toggle('filled', Boolean(select.value));
     select.disabled = busy;
     for (const option of select.options) {
       option.disabled = Boolean(option.value && option.value !== select.value && chosen.has(option.value));
@@ -76,15 +81,20 @@ function pick(select, id) {
 for (const club of clubs) {
   const item = document.createElement('li');
   const button = document.createElement('button');
+  const index = document.createElement('span');
+  const copy = document.createElement('span');
   const meta = document.createElement('span');
   const title = document.createElement('span');
   button.type = 'button';
   button.className = 'club';
+  index.className = 'club-index';
+  index.setAttribute('aria-hidden', 'true');
   meta.className = 'club-meta';
   meta.textContent = `${club.date} · ${club.speaker}`;
   title.className = 'club-title';
   title.textContent = club.title;
-  button.append(meta, title);
+  copy.append(meta, title);
+  button.append(index, copy);
   item.append(button);
   list.append(item);
   cards.set(club.id, button);
