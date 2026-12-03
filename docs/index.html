@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://*.supabase.co; base-uri 'none'; form-action 'none'">
+  <title>Journal-Club-Wahl 2026 · Testwahl</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="config.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">TESTWAHL · ERFUNDENE VORTRÄGE</p>
+      <h1>Journal-Club-Wahl 2026</h1>
+      <p>Zieh drei verschiedene Vorträge auf die Rangplätze. Du kannst auch tippen, klicken oder die Dropdowns nutzen.</p>
+    </header>
+    <div class="ballot">
+      <section aria-labelledby="clubs-heading">
+        <h2 id="clubs-heading">Vorträge <span id="club-count"></span></h2>
+        <ul class="clubs" id="clubs"></ul>
+      </section>
+      <section aria-labelledby="rank-heading">
+        <h2 id="rank-heading">Deine Stimme</h2>
+        <form id="ballot-form" autocomplete="off">
+          <label class="slot">1. Platz · 3 Punkte <select id="first" required></select></label>
+          <label class="slot">2. Platz · 2 Punkte <select id="second" required></select></label>
+          <label class="slot">3. Platz · 1 Punkt <select id="third" required></select></label>
+          <label class="code-label" for="code">Test-Einmalcode</label>
+          <input id="code" type="password" required maxlength="64" autocapitalize="off" spellcheck="false" placeholder="Testcode eingeben">
+          <p id="mode" class="mode"></p>
+          <button type="submit" id="submit">Teststimme abgeben</button>
+          <p id="status" role="status" aria-atomic="true"></p>
+        </form>
+      </section>
+    </div>
+    <footer>
+      <details><summary>Wahlregeln</summary><p>Drei verschiedene Vorträge bekommen 3, 2 und 1 Punkt. Bei Punktgleichheit zählen zuerst die Erstplätze, dann die Zweitplätze. Bleibt Gleichstand, teilen sich die Vorträge den Rang. Es gibt keine sichtbaren Zwischenstände.</p></details>
+      <details><summary>Hinweis zur Testwahl</summary><p>Verwende nur zugeteilte Testcodes. Die Demo enthält keine realen Vorträge. Wenn die Datenbank verbunden ist, werden nur die ausgewählten Vortrags-IDs gespeichert; der Prüfwert des Codes wird getrennt entwertet. Ohne Verbindung werden keine Stimmen gespeichert.</p></details>
+    </footer>
+  </main>
+</body>
+</html>
